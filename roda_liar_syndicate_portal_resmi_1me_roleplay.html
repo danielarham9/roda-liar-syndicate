@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RODA LIAR SYNDICATE | Portal Resmi 1ME Roleplay</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+          },
+          colors: {
+            void: '#09090b',
+            surface: '#111217',
+            surfaceElev: '#181a22',
+            amberAccent: '#f59e0b',
+            emberAccent: '#ea580c',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      overflow-x: hidden;
+    }
+
+    /* Animated Gear Ring & Living Crest Pulse */
+    @keyframes spinGear {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes spinGearReverse {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes crestGlow {
+      0%, 100% {
+        box-shadow: 0 0 20px rgba(245, 158, 11, 0.45), 0 0 42px rgba(234, 88, 12, 0.25);
+        filter: brightness(1) contrast(1.04);
+      }
+      50% {
+        box-shadow: 0 0 34px rgba(245, 158, 11, 0.85), 0 0 64px rgba(234, 88, 12, 0.5);
+        filter: brightness(1.12) contrast(1.08);
+      }
+    }
+
+    .gear-ring-cw {
+      animation: spinGear 22s linear infinite;
+    }
+
+    .gear-ring-ccw {
+      animation: spinGearReverse 16s linear infinite;
+    }
+
+    .living-crest-glow {
+      animation: crestGlow 3s ease-in-out infinite;
+    }
+
+    /* Industrial Metallic Card */
+    .syndicate-card {
+      background: linear-gradient(155deg, rgba(24, 26, 34, 0.94), rgba(12, 13, 18, 0.98));
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      backdrop-filter: blur(12px);
+    }
+
+    .syndicate-card-hover {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .syndicate-card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 158, 11, 0.6);
+      box-shadow: 0 18px 38px -12px rgba(245, 158, 11, 0.24);
+    }
+
+    .amber-ember-gradient-text {
+      background: linear-gradient(135deg, #fde047 0%, #f59e0b 52%, #ea580c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Active Page Tab State */
+    .page-tab-active {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(234, 88, 12, 0.16));
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fbbf24;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #09090b; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- ==================== TOP STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-[#09090b]/92 backdrop-blur-xl border-b border-amber-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+        <!-- Brand Emblem & Title -->
+        <button onclick="switchPage('page-1')" class="flex items-center gap-3 text-left group shrink-0">
+          <div class="relative w-12 h-12 flex items-center justify-center shrink-0">
+            <span class="absolute inset-0 rounded-full border-2 border-dashed border-amber-500/75 gear-ring-cw"></span>
+            <img
+              src="nya datany.gif"
+              alt="Emblem Roda Liar Syndicate"
+              onerror="handleLogoFallback(this)"
+              class="w-10 h-10 rounded-full object-cover border border-amber-400 living-crest-glow bg-void"
+            />
+          </div>
+          <div class="min-w-0">
+            <span class="font-display font-bold text-base sm:text-lg tracking-tight text-white block leading-none uppercase truncate">
+              RODA LIAR <span class="text-amber-500">SYNDICATE</span>
+            </span>
+            <span class="flex items-center gap-1.5 mt-1 text-[10px] sm:text-[11px] font-bold tracking-[0.16em] uppercase text-zinc-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse shrink-0"></span>
+              <span class="truncate">1ME ROLEPLAY • SAN ANDREAS</span>
+            </span>
+          </div>
+        </button>
+
+        <!-- Page Switcher Tabs (Desktop & Wide Split-Screen) -->
+        <nav class="hidden md:flex items-center gap-1.5 text-xs font-bold tracking-wide uppercase">
+          <button
+            type="button"
+            data-tab="page-1"
+            onclick="switchPage('page-1')"
+            class="page-tab page-tab-active px-3.5 py-2 rounded-xl border border-transparent text-zinc-300 hover:text-amber-400 transition whitespace-nowrap"
+          >
+            Page 1: Beranda &amp; Filosofi
+          </button>
+          <button
+            type="button"
+            data-tab="page-2"
+            onclick="switchPage('page-2')"
+            class="page-tab px-3.5 py-2 rounded-xl border border-transparent text-zinc-300 hover:text-amber-400 transition whitespace-nowrap"
+          >
+            Page 2: Struktural
+          </button>
+          <button
+            type="button"
+            data-tab="page-3"
+            onclick="switchPage('page-3')"
+            class="page-tab px-3.5 py-2 rounded-xl border border-transparent text-zinc-300 hover:text-amber-400 transition whitespace-nowrap"
+          >
+            Page 3: Galeri
+          </button>
+        </nav>
+
+        <!-- Action Buttons: Konstitusi & Layanan Warga -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="openModal('modal-konstitusi')"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-surfaceElev hover:bg-zinc-800 border border-amber-500/30 text-xs font-bold text-zinc-200 hover:text-amber-400 transition"
+          >
+            <svg class="w-4 h-4 text-amber-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Konstitusi</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openModal('modal-layanan')"
+            class="px-3.5 sm:px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:brightness-110 text-zinc-950 font-extrabold text-xs tracking-wide uppercase shadow-lg shadow-amber-500/20 transition transform active:scale-95 flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span>Layanan Warga</span>
+          </button>
+
+          <!-- Mobile / Narrow Pane Hamburger -->
+          <button
+            type="button"
+            onclick="toggleMobileMenu()"
+            class="md:hidden p-2.5 rounded-xl bg-surfaceElev border border-amber-500/25 text-zinc-300 hover:text-white"
+            aria-label="Menu Navigasi"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile / Narrow Pane Drawer -->
+      <div id="mobile-drawer" class="hidden md:hidden pb-4 pt-2 border-t border-amber-500/15 space-y-1.5 text-xs font-bold uppercase tracking-wider">
+        <button type="button" data-tab="page-1" onclick="switchPage('page-1'); toggleMobileMenu()" class="page-tab page-tab-active w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent">
+          Page 1: Beranda &amp; Filosofi
+        </button>
+        <button type="button" data-tab="page-2" onclick="switchPage('page-2'); toggleMobileMenu()" class="page-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent text-zinc-300">
+          Page 2: Struktural
+        </button>
+        <button type="button" data-tab="page-3" onclick="switchPage('page-3'); toggleMobileMenu()" class="page-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent text-zinc-300">
+          Page 3: Galeri
+        </button>
+        <button type="button" onclick="toggleMobileMenu(); openModal('modal-konstitusi')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-amber-400 hover:bg-white/5">
+          Buka Konstitusi 10 Bab
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================== -->
+  <!-- PAGE 1: BERANDA & FILOSOFI (DEFAULT ACTIVE PAGE)                         -->
+  <!-- ======================================================================== -->
+  <main id="page-1" class="page-view block">
+
+    <!-- PART A — FULL-WIDTH HERO BANNER (min-h-[85vh], Unobstructed Right Side) -->
+    <section class="relative w-full min-h-[85vh] flex items-center overflow-hidden bg-void">
+      <!-- Crisp Full-Bleed Hero Artwork -->
+      <img
+        src="Roda_Liar_Syndicate_2MB.jpg"
+        alt="Formasi Utama Roda Liar Syndicate"
+        onerror="handleBannerFallback(this)"
+        class="absolute inset-0 w-full h-full object-cover object-[70%_25%] sm:object-[65%_22%] select-none"
+      />
+
+      <!-- Directional Left Gradient ONLY (Keeps Center & Right Artwork Bright & Sharp) -->
+      <div class="absolute inset-0 bg-gradient-to-r from-[#09090b]/95 via-[#09090b]/65 to-transparent"></div>
+      <!-- Mobile Bottom Readability Gradient -->
+      <div class="absolute inset-0 bg-gradient-to-t from-[#09090b] via-[#09090b]/35 to-transparent md:hidden"></div>
+      <!-- Subtle Bottom Edge Blend into Philosophy Section -->
+      <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#09090b] to-transparent pointer-events-none"></div>
+
+      <!-- Left-Aligned Hero Content (max-w-xl, Zero Clipping on Split-Screen) -->
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16 sm:py-20">
+        <div class="max-w-xl">
+          <!-- Server Badge -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#09090b]/85 border border-amber-500/45 backdrop-blur-md text-[11px] font-bold tracking-[0.18em] text-amber-400 uppercase mb-6">
+            <span class="w-2 h-2 rounded-full bg-orange-500 animate-ping"></span>
+            <span>SERVER 1ME ROLEPLAY • SAN ANDREAS</span>
+          </div>
+
+          <!-- Large Animated Emblem Side-by-Side with Bold Display Heading -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-5 mb-6">
+            <div class="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center shrink-0">
+              <span class="absolute inset-0 rounded-full border-2 border-dashed border-amber-500 gear-ring-cw"></span>
+              <span class="absolute inset-1.5 rounded-full border border-orange-500/75 gear-ring-ccw"></span>
+              <img
+                src="nya datany.gif"
+                alt="Official Crest Roda Liar Syndicate"
+                onerror="handleLogoFallback(this)"
+                class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-2 border-amber-400 living-crest-glow bg-void"
+              />
+              <span class="absolute -bottom-1.5 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 text-zinc-950 font-extrabold text-[9px] tracking-widest uppercase shadow-md">
+                OFFICIAL CREST
+              </span>
+            </div>
+
+            <div class="min-w-0">
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.02] uppercase drop-shadow-[0_4px_22px_rgba(0,0,0,0.9)]">
+                RODA LIAR <span class="amber-ember-gradient-text block">SYNDICATE</span>
+              </h1>
+            </div>
+          </div>
+
+          <!-- Short Intro Tagline -->
+          <p class="text-sm sm:text-base text-zinc-200 leading-relaxed mb-7 drop-shadow">
+            Persaudaraan jalanan yang merintis dari bawah, ditempa kerasnya aspal San Andreas, dan bergerak satu komando dengan akal sehat di <strong class="text-amber-400">Server 1ME Roleplay</strong>.
+          </p>
+
+          <!-- Quick Navigation Buttons -->
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              href="#filosofi-kami"
+              class="px-5 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:brightness-110 text-zinc-950 font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-amber-500/25 transition inline-flex items-center gap-2"
+            >
+              <span>Baca Filosofi ↓</span>
+            </a>
+
+            <button
+              type="button"
+              onclick="switchPage('page-2')"
+              class="px-4 py-3 rounded-xl bg-[#09090b]/85 hover:bg-zinc-900 border border-amber-500/40 text-white font-bold text-xs sm:text-sm uppercase tracking-wider backdrop-blur-md transition"
+            >
+              Page 2: Struktural
+            </button>
+
+            <button
+              type="button"
+              onclick="switchPage('page-3')"
+              class="px-4 py-3 rounded-xl bg-[#09090b]/85 hover:bg-zinc-900 border border-white/20 text-zinc-200 hover:text-amber-400 font-bold text-xs sm:text-sm uppercase tracking-wider backdrop-blur-md transition"
+            >
+              Page 3: Galeri
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom-Right Floating Button: 'Lihat Banner Penuh' -->
+      <button
+        type="button"
+        onclick="openLightboxBySrc('Roda_Liar_Syndicate_2MB.jpg')"
+        class="absolute bottom-5 right-5 z-20 px-4 py-2.5 rounded-xl bg-[#09090b]/85 hover:bg-amber-500 text-zinc-100 hover:text-zinc-950 border border-amber-500/45 backdrop-blur-md text-xs font-extrabold tracking-wider uppercase transition flex items-center gap-2 shadow-2xl"
+      >
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+        <span>Lihat Banner Penuh</span>
+      </button>
+    </section>
+
+    <!-- PART B — FILOSOFI ARTI RODA LIAR SYNDICATE (Wide max-w-7xl Container Below Hero) -->
+    <section id="filosofi-kami" class="relative py-20 sm:py-24 bg-[#09090b] border-t border-amber-500/20 overflow-hidden">
+      <!-- Subtle Watermark Crest -->
+      <div class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.04]">
+        <img src="nya datany.gif" alt="" onerror="this.style.display='none'" class="w-[500px] h-[500px] rounded-full object-cover" />
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/35 text-[11px] font-bold tracking-[0.2em] text-amber-400 uppercase mb-3">
+            <span>MAKNA &amp; JATI DIRI KOMUNITAS</span>
+          </div>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-white uppercase tracking-tight">
+            Filosofi Arti <span class="amber-ember-gradient-text">Roda Liar Syndicate</span>
+          </h2>
+        </div>
+
+        <!-- Featured Manifesto Box (Responsive flex-col md:flex-row, Zero Clipping) -->
+        <div class="syndicate-card rounded-3xl p-6 sm:p-10 mb-12 border-l-4 border-l-amber-500">
+          <div class="flex flex-col md:flex-row items-center gap-6 sm:gap-8">
+            <div class="shrink-0">
+              <div class="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
+                <span class="absolute inset-0 rounded-full border-2 border-dashed border-amber-500/75 gear-ring-cw"></span>
+                <img
+                  src="nya datany.gif"
+                  alt="Emblem Filosofi Roda Liar Syndicate"
+                  onerror="handleLogoFallback(this)"
+                  class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-2 border-amber-400 living-crest-glow bg-void"
+                />
+              </div>
+            </div>
+
+            <blockquote class="font-display text-lg sm:text-xl lg:text-2xl font-bold text-white leading-relaxed text-center md:text-left">
+              “Roda tak pernah berhenti berputar; hari ini mungkin kami masih menapak dari bawah, namun putaran itu akan terus bergerak naik hingga kami berdiri tegak di puncak. Wajah kami boleh tampak liar di jalanan, tetapi setiap langkah kami digerakkan oleh akal sehat dan prinsip.”
+            </blockquote>
+          </div>
+        </div>
+
+        <!-- 3 Philosophy Pillar Cards (grid-cols-1 lg:grid-cols-3 gap-6) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-14">
+          <!-- Kartu 01 — RODA -->
+          <article class="syndicate-card syndicate-card-hover rounded-2xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+            <img src="nya datany.gif" alt="" onerror="this.style.display='none'" class="absolute -right-8 -bottom-8 w-36 h-36 rounded-full object-cover opacity-[0.06] pointer-events-none" />
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-5">
+                <span class="px-3 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-xs font-extrabold tracking-widest text-amber-400 uppercase">
+                  Kartu 01 — RODA
+                </span>
+                <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-center text-amber-400 shrink-0">
+                  <svg class="w-6 h-6 gear-ring-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg>
+                </div>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white uppercase tracking-tight mb-3">
+                Dinamika &amp; Perjuangan
+              </h3>
+              <p class="text-sm text-zinc-300 leading-relaxed">
+                Roda selalu berputar. Hari ini kami merintis dari bawah, ditempa kerasnya aspal San Andreas. Namun putaran itu tak pernah mundur—terus mendaki hingga kelak kami berdiri tegak di puncak tertinggi.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 text-[11px] font-bold tracking-widest uppercase text-amber-400">
+              DARI BAWAH MENUJU PUNCAK
+            </div>
+          </article>
+
+          <!-- Kartu 02 — LIAR -->
+          <article class="syndicate-card syndicate-card-hover rounded-2xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+            <img src="nya datany.gif" alt="" onerror="this.style.display='none'" class="absolute -right-8 -bottom-8 w-36 h-36 rounded-full object-cover opacity-[0.06] pointer-events-none" />
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-5">
+                <span class="px-3 py-1 rounded-lg bg-orange-500/15 border border-orange-500/40 text-xs font-extrabold tracking-widest text-orange-400 uppercase">
+                  Kartu 02 — LIAR
+                </span>
+                <div class="w-11 h-11 rounded-xl bg-orange-500/15 border border-orange-500/35 flex items-center justify-center text-orange-400 shrink-0">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"/><path d="M9 21h6"/></svg>
+                </div>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white uppercase tracking-tight mb-3">
+                Karakter &amp; Akal Sehat
+              </h3>
+              <p class="text-sm text-zinc-300 leading-relaxed">
+                Mungkin raut wajah dan gaya jalanan kami tampak liar dan tak gentar menghadapi tekanan, tetapi di balik itu kami tetap berpikir jernih, berstrategi, dan berakal sehat.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 text-[11px] font-bold tracking-widest uppercase text-orange-400">
+              BERANI DI JALAN, TAJAM DALAM AKAL
+            </div>
+          </article>
+
+          <!-- Kartu 03 — SYNDICATE -->
+          <article class="syndicate-card syndicate-card-hover rounded-2xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+            <img src="nya datany.gif" alt="" onerror="this.style.display='none'" class="absolute -right-8 -bottom-8 w-36 h-36 rounded-full object-cover opacity-[0.06] pointer-events-none" />
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-5">
+                <span class="px-3 py-1 rounded-lg bg-yellow-500/15 border border-yellow-500/40 text-xs font-extrabold tracking-widest text-yellow-300 uppercase">
+                  Kartu 03 — SYNDICATE
+                </span>
+                <div class="w-11 h-11 rounded-xl bg-yellow-500/15 border border-yellow-500/35 flex items-center justify-center text-yellow-300 shrink-0">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white uppercase tracking-tight mb-3">
+                Persaudaraan Satu Komando
+              </h3>
+              <p class="text-sm text-zinc-300 leading-relaxed">
+                Satu ikatan keluarga yang solid di bawah panji Roda Liar Syndicate—bergerak terorganisir, menjaga kehormatan saudara, dan berdiri bersama dalam suka maupun duka.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 text-[11px] font-bold tracking-widest uppercase text-yellow-300">
+              SATU IKATAN, SATU KEHORMATAN
+            </div>
+          </article>
+        </div>
+
+        <!-- Stats & Legal Status Bar Below Philosophy -->
+        <div class="syndicate-card rounded-3xl p-6 sm:p-8 border border-amber-500/30">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 mb-6 border-b border-white/10">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 text-[11px] font-bold uppercase tracking-wider mb-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>IZIN AKTIF • TERVERIFIKASI PEMERINTAH SAN ANDREAS</span>
+              </div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-white">
+                Surat Izin Operasional No: <span class="text-amber-400 font-mono">001/SIK-RLS/SA/X/2026</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1">
+                Sekretariat Koordinat 1012 • Penanggung Jawab: <strong class="text-zinc-200">Daniel Lukito</strong>
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-3 shrink-0">
+              <button
+                type="button"
+                onclick="openModal('modal-izin')"
+                class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold text-xs uppercase tracking-wider transition"
+              >
+                Lihat Surat Izin
+              </button>
+              <button
+                type="button"
+                onclick="openModal('modal-konstitusi')"
+                class="px-4 py-2.5 rounded-xl bg-surfaceElev hover:bg-zinc-800 border border-amber-500/35 text-zinc-200 font-bold text-xs uppercase tracking-wider transition"
+              >
+                Konstitusi 10 Bab
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 rounded-2xl bg-void/90 border border-white/10">
+              <div class="text-xs font-semibold text-zinc-400">Anggota Resmi</div>
+              <div class="font-display text-3xl font-bold text-amber-400 mt-1">81</div>
+              <div class="text-[11px] text-zinc-500 mt-1">Terdaftar Aktif</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-void/90 border border-white/10">
+              <div class="text-xs font-semibold text-zinc-400">Divisi Aktif</div>
+              <div class="font-display text-3xl font-bold text-orange-400 mt-1">13</div>
+              <div class="text-[11px] text-zinc-500 mt-1">Struktural Komando</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-void/90 border border-white/10">
+              <div class="text-xs font-semibold text-zinc-400">Dokumentasi Aksi</div>
+              <div class="font-display text-3xl font-bold text-white mt-1">36</div>
+              <div class="text-[11px] text-zinc-500 mt-1">Arsip Lapangan</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-void/90 border border-white/10">
+              <div class="text-xs font-semibold text-zinc-400">Markas Wilayah</div>
+              <div class="font-display text-3xl font-bold text-emerald-400 mt-1">1012</div>
+              <div class="text-[11px] text-zinc-500 mt-1">San Andreas • 1ME</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================== -->
+  <!-- PAGE 2: STRUKTURAL ORGANISASI (13 PERSON HIERARCHY + 16:9 BANNER FRAME)  -->
+  <!-- ======================================================================== -->
+  <section id="page-2" class="page-view hidden py-16 sm:py-20 bg-[#09090b]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Page 2 Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-xs font-bold tracking-[0.2em] text-amber-400 uppercase mb-3">
+            <span>PAGE 02 // STRUKTURAL ORGANISASI</span>
+          </div>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-white uppercase tracking-tight">
+            Struktural <span class="amber-ember-gradient-text">Roda Liar Syndicate</span>
+          </h2>
+          <p class="text-sm text-zinc-400 mt-2">
+            Susunan 13 jajaran pimpinan, dewan penasihat, badan pengurus harian, dan koordinator wilayah aktif (Koordinat 1012).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5">
+          <button
+            type="button"
+            onclick="switchPage('page-1')"
+            class="px-4 py-2.5 rounded-xl bg-surfaceElev hover:bg-zinc-800 border border-white/15 text-xs font-bold text-zinc-300 uppercase tracking-wider transition"
+          >
+            ← Page 1: Filosofi
+          </button>
+          <button
+            type="button"
+            onclick="switchPage('page-3')"
+            class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-zinc-950 font-extrabold text-xs uppercase tracking-wider transition"
+          >
+            Page 3: Galeri →
+          </button>
+        </div>
+      </div>
+
+      <!-- 16:9 Structural Banner Frame (Auto-checks 'struktural.png' / 'struktural.jpg' + File Upload Test) -->
+      <div class="syndicate-card rounded-3xl p-4 sm:p-6 mb-12">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+            <h3 class="font-display text-sm sm:text-base font-bold text-white uppercase tracking-wider">
+              Banner Bagan Struktural (Rasio Widescreen 16:9)
+            </h3>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <input
+              type="file"
+              id="structural-file-input"
+              accept="image/*"
+              class="hidden"
+              onchange="handleStructuralUpload(event)"
+            />
+            <button
+              type="button"
+              onclick="document.getElementById('structural-file-input').click()"
+              class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:brightness-110 text-zinc-950 font-extrabold text-xs uppercase tracking-wider transition inline-flex items-center gap-2 shadow-md"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Pasang / Preview Foto Banner Struktural</span>
+            </button>
+            <button
+              type="button"
+              id="structural-reset-btn"
+              onclick="resetStructuralFrame()"
+              class="hidden px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-zinc-300"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="relative w-full aspect-video rounded-2xl overflow-hidden border border-amber-500/35 bg-void flex items-center justify-center">
+          <!-- Auto-detects 'struktural.png' -> 'struktural.jpg' -> shows blueprint placeholder if missing -->
+          <img
+            id="structural-banner-img"
+            src="struktural.png"
+            alt="Banner Struktural Roda Liar Syndicate"
+            onload="showStructuralImage()"
+            onerror="tryNextStructuralExt(this)"
+            class="hidden w-full h-full object-cover"
+          />
+
+          <!-- Industrial Blueprint Placeholder (Shown when local 'struktural.png/jpg' is not yet present) -->
+          <div id="structural-blueprint-placeholder" class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.14)_0%,rgba(9,9,11,0.98)_75%)]">
+            <div class="relative w-20 h-20 sm:w-24 sm:h-24 mb-4 flex items-center justify-center">
+              <span class="absolute inset-0 rounded-full border-2 border-dashed border-amber-500/65 gear-ring-cw"></span>
+              <img
+                src="nya datany.gif"
+                alt="Emblem Struktural"
+                onerror="handleLogoFallback(this)"
+                class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-amber-400 living-crest-glow bg-void"
+              />
+            </div>
+            <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-[11px] font-bold tracking-[0.2em] text-amber-400 uppercase mb-2">
+              SLOT BANNER STRUKTURAL 16:9
+            </span>
+            <h4 class="font-display text-xl sm:text-3xl font-bold text-white uppercase tracking-tight">
+              Bagan Komando Resmi Roda Liar Syndicate
+            </h4>
+            <p class="text-xs sm:text-sm text-zinc-400 max-w-lg mt-2">
+              Simpan file banner Anda dengan nama <code class="text-amber-400 font-mono">struktural.png</code> di folder yang sama, atau klik tombol <strong class="text-amber-400">“Pasang / Preview Foto Banner Struktural”</strong> di atas untuk langsung memasang gambar.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Complete 13-Person Organizational Hierarchy Grid -->
+      <div class="mb-6 flex items-center justify-between">
+        <h3 class="font-display text-xl sm:text-2xl font-bold text-white uppercase">
+          Jajaran 13 Pengurus Aktif
+        </h3>
+        <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 text-xs font-bold">
+          13 / 13 Terverifikasi
+        </span>
+      </div>
+
+      <div id="structural-roster-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================== -->
+  <!-- PAGE 3: GALERI & DOKUMENTASI                                             -->
+  <!-- ======================================================================== -->
+  <section id="page-3" class="page-view hidden py-16 sm:py-20 bg-[#09090b]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Page 3 Header & Filter Tabs -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/15 border border-orange-500/40 text-xs font-bold tracking-[0.2em] text-orange-400 uppercase mb-3">
+            <span>PAGE 03 // GALERI &amp; DOKUMENTASI</span>
+          </div>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-white uppercase tracking-tight">
+            Galeri &amp; <span class="amber-ember-gradient-text">Arsip Dokumentasi</span>
+          </h2>
+          <p class="text-sm text-zinc-400 mt-2">
+            Klik foto mana saja untuk membuka tampilan Lightbox layar penuh beserta catatan lapangan.
+          </p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="filterGallery('Semua')" data-filter="Semua" class="gal-tab px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-zinc-950 font-extrabold text-xs uppercase tracking-wider transition">
+            Semua
+          </button>
+          <button type="button" onclick="filterGallery('Formasi & Aksi')" data-filter="Formasi & Aksi" class="gal-tab px-3.5 py-2 rounded-xl bg-surfaceElev hover:bg-zinc-800 border border-white/10 text-zinc-300 font-bold text-xs uppercase tracking-wider transition">
+            Formasi &amp; Aksi
+          </button>
+          <button type="button" onclick="filterGallery('Upacara & Konvoi')" data-filter="Upacara & Konvoi" class="gal-tab px-3.5 py-2 rounded-xl bg-surfaceElev hover:bg-zinc-800 border border-white/10 text-zinc-300 font-bold text-xs uppercase tracking-wider transition">
+            Upacara &amp; Konvoi
+          </button>
+          <button type="button" onclick="filterGallery('Logo & Identitas')" data-filter="Logo & Identitas" class="gal-tab px-3.5 py-2 rounded-xl bg-surfaceElev hover:bg-zinc-800 border border-white/10 text-zinc-300 font-bold text-xs uppercase tracking-wider transition">
+            Logo &amp; Identitas
+          </button>
+        </div>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-[#060608] border-t border-amber-500/20 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+        <!-- Brand Info -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3.5">
+            <div class="relative w-12 h-12 flex items-center justify-center shrink-0">
+              <span class="absolute inset-0 rounded-full border border-dashed border-amber-500/75 gear-ring-cw"></span>
+              <img
+                src="nya datany.gif"
+                alt="Logo Footer RLS"
+                onerror="handleLogoFallback(this)"
+                class="w-10 h-10 rounded-full object-cover border border-amber-400 living-crest-glow bg-void"
+              />
+            </div>
+            <div>
+              <div class="text-[10px] font-bold tracking-[0.2em] text-amber-400 uppercase">OFFICIAL SYNDICATE PORTAL</div>
+              <div class="font-display text-xl font-bold text-white uppercase">RODA LIAR SYNDICATE</div>
+            </div>
+          </div>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            Persaudaraan otomotif dan solidaritas warga di San Andreas. Roda selalu berputar dari bawah menuju puncak dengan langkah penuh akal sehat.
+          </p>
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-xl bg-surfaceElev border border-amber-500/25 text-xs font-semibold text-zinc-300">
+            <span>Koordinat 1012</span>
+            <span class="text-amber-500">•</span>
+            <span class="text-amber-400 font-bold">SERVER 1ME ROLEPLAY</span>
+          </div>
+        </div>
+
+        <!-- Navigasi Halaman -->
+        <div class="md:col-span-3 space-y-2.5">
+          <h4 class="font-display text-sm font-bold text-white uppercase tracking-wider">Navigasi Portal</h4>
+          <ul class="space-y-2 text-sm text-zinc-400">
+            <li><button type="button" onclick="switchPage('page-1')" class="hover:text-amber-400 transition">Page 1: Beranda &amp; Filosofi</button></li>
+            <li><button type="button" onclick="switchPage('page-2')" class="hover:text-amber-400 transition">Page 2: Struktural (13 Pengurus)</button></li>
+            <li><button type="button" onclick="switchPage('page-3')" class="hover:text-amber-400 transition">Page 3: Galeri &amp; Dokumentasi</button></li>
+            <li><button type="button" onclick="openModal('modal-konstitusi')" class="hover:text-amber-400 transition">Konstitusi Resmi 10 Bab</button></li>
+          </ul>
+        </div>
+
+        <!-- Layanan Warga -->
+        <div class="md:col-span-4 space-y-2.5">
+          <h4 class="font-display text-sm font-bold text-white uppercase tracking-wider">Layanan Warga &amp; Legalitas</h4>
+          <ul class="space-y-2 text-sm text-zinc-400">
+            <li><button type="button" onclick="openModal('modal-izin')" class="hover:text-amber-400 transition">Surat Izin Operasional (001/SIK-RLS)</button></li>
+            <li><button type="button" onclick="openModal('modal-layanan')" class="hover:text-amber-400 transition">Pendaftaran Anggota Resmi</button></li>
+            <li><button type="button" onclick="openModal('modal-layanan')" class="hover:text-amber-400 transition">Pengajuan Audiensi &amp; Aspirasi</button></li>
+            <li><button type="button" onclick="openModal('modal-layanan')" class="hover:text-amber-400 transition">Lacak Status Tiket Pengajuan</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <p>© 2026 RODA LIAR SYNDICATE — Server 1ME Roleplay. Seluruh hak cipta dilindungi.</p>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-surfaceElev border border-amber-500/25 font-mono text-zinc-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>PENGUNJUNG:</span>
+          <strong id="visitor-count" class="text-amber-400 font-bold">58</strong>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== LIGHTBOX ZOOM MODAL ==================== -->
+  <div id="modal-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/92 backdrop-blur-md">
+    <div class="syndicate-card rounded-3xl max-w-4xl w-full overflow-hidden border border-amber-500/50 relative shadow-2xl">
+      <button
+        type="button"
+        onclick="closeModal('modal-lightbox')"
+        class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/80 hover:bg-orange-600 text-white flex items-center justify-center font-bold transition"
+      >
+        ✕
+      </button>
+      <div class="bg-black flex items-center justify-center max-h-[72vh] overflow-hidden">
+        <img id="lb-img" src="" alt="Tampilan Penuh" class="w-full max-h-[72vh] object-contain" />
+      </div>
+      <div class="p-6 bg-void border-t border-amber-500/20">
+        <span id="lb-cat" class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-xs font-bold text-amber-400 uppercase tracking-wider"></span>
+        <h3 id="lb-title" class="font-display text-2xl font-bold text-white uppercase mt-2"></h3>
+        <p id="lb-desc" class="text-sm text-zinc-300 mt-1.5 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: KONSTITUSI 10 BAB ==================== -->
+  <div id="modal-konstitusi" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="syndicate-card rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-amber-500/45 relative max-h-[90vh] overflow-y-auto">
+      <button type="button" onclick="closeModal('modal-konstitusi')" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 flex items-center justify-center text-zinc-400 hover:text-white">✕</button>
+      <div class="flex items-center gap-4 border-b border-amber-500/20 pb-5 mb-5">
+        <img src="nya datany.gif" alt="Konstitusi RLS" onerror="handleLogoFallback(this)" class="w-16 h-16 rounded-full object-cover border-2 border-amber-400 living-crest-glow shrink-0 bg-void" />
+        <div>
+          <div class="text-xs font-bold text-amber-400 uppercase tracking-wider">NO: 001/PP-LKO-RLS/X/2026 • EDISI 001/2026</div>
+          <h3 class="font-display text-2xl font-bold text-white uppercase mt-1">Naskah Pendirian &amp; Konstitusi 10 Bab</h3>
+        </div>
+      </div>
+
+      <div class="space-y-3 text-xs sm:text-sm text-zinc-300 max-h-80 overflow-y-auto pr-2">
+        <div class="p-3.5 rounded-xl bg-void border border-amber-500/15"><strong class="text-amber-400">BAB I — NAMA &amp; KEDUDUKAN:</strong> Roda Liar Syndicate (RLS), berkedudukan resmi di Sekretariat Koordinat 1012, San Andreas, Server 1ME Roleplay.</div>
+        <div class="p-3.5 rounded-xl bg-void border border-amber-500/15"><strong class="text-amber-400">BAB II — FILOSOFI RODA LIAR:</strong> Roda selalu berputar dari bawah menuju puncak; wajah boleh tampak liar di jalanan, tetapi langkah digerakkan oleh akal sehat dan prinsip.</div>
+        <div class="p-3.5 rounded-xl bg-void border border-amber-500/15"><strong class="text-amber-400">BAB III — KEANGGOTAAN:</strong> Terbuka bagi seluruh warga 1ME Roleplay yang siap menjunjung tinggi solidaritas dan ketertiban kota.</div>
+        <div class="p-3.5 rounded-xl bg-void border border-amber-500/15"><strong class="text-amber-400">BAB IV — STRUKTUR KOMANDO:</strong> Dipimpin oleh El Presidente (Daniel Lukito) bersama 13 jajaran pengurus aktif lintas divisi.</div>
+        <div class="p-3.5 rounded-xl bg-void border border-amber-500/15"><strong class="text-amber-400">BAB V — SOLIDARITAS &amp; RLS CARE:</strong> Bantuan pengobatan medis dan santunan darurat bagi anggota dan warga San Andreas.</div>
+        <div class="p-3.5 rounded-xl bg-void border border-amber-500/15"><strong class="text-amber-400">BAB VI — PEMBERDAYAAN BENGKEL &amp; UMKM:</strong> Perlindungan lapak usaha rakyat agar aman, tertib, dan bebas pungutan liar.</div>
+        <div class="p-3.5 rounded-xl bg-void border border-amber-500/15"><strong class="text-amber-400">BAB VII — BAKTI SOSIAL:</strong> Penyaluran logistik bahan pokok gotong royong bagi warga prasejahtera di sekitar Koordinat 1012.</div>
+        <div class="p-3.5 rounded-xl bg-void border border-amber-500/15"><strong class="text-amber-400">BAB VIII — ADVOKASI &amp; DIPLOMASI:</strong> Jembatan komunikasi konstruktif dengan Government 1ME City dan komunitas lintas wilayah.</div>
+        <div class="p-3.5 rounded-xl bg-void border border-amber-500/15"><strong class="text-amber-400">BAB IX — AKUNTABILITAS &amp; ARSIP:</strong> Pencatatan transparan seluruh agenda lapangan dan tiket layanan warga.</div>
+        <div class="p-3.5 rounded-xl bg-void border border-amber-500/15"><strong class="text-amber-400">BAB X — PENUTUP:</strong> Disahkan secara resmi oleh Penanggung Jawab Roda Liar Syndicate.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SURAT IZIN OPERASIONAL ==================== -->
+  <div id="modal-izin" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="syndicate-card rounded-3xl max-w-xl w-full p-6 sm:p-8 border border-amber-500/45 relative max-h-[90vh] overflow-y-auto">
+      <button type="button" onclick="closeModal('modal-izin')" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 flex items-center justify-center text-zinc-400 hover:text-white">✕</button>
+      <div class="text-center border-b border-amber-500/20 pb-5 mb-5">
+        <img src="nya datany.gif" alt="Stempel RLS" onerror="handleLogoFallback(this)" class="w-20 h-20 rounded-full object-cover border-2 border-amber-400 living-crest-glow mx-auto mb-3 bg-void" />
+        <div class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-[11px] font-bold tracking-wider mb-2">
+          TERVERIFIKASI PEMERINTAH SAN ANDREAS
+        </div>
+        <h3 class="font-display text-2xl font-bold text-white uppercase">Surat Izin Operasional Resmi</h3>
+        <p class="text-xs text-amber-400 font-bold tracking-wider mt-1">SERVER 1ME ROLEPLAY • NEGARA BAGIAN SAN ANDREAS</p>
+      </div>
+
+      <div class="space-y-3 text-sm bg-void p-5 rounded-2xl border border-amber-500/20">
+        <div class="flex justify-between py-1.5 border-b border-white/5"><span class="text-zinc-400">Nomor Surat Izin:</span><span class="font-mono font-bold text-amber-400">001/SIK-RLS/SA/X/2026</span></div>
+        <div class="flex justify-between py-1.5 border-b border-white/5"><span class="text-zinc-400">Nama Komunitas:</span><span class="font-bold text-white">RODA LIAR SYNDICATE</span></div>
+        <div class="flex justify-between py-1.5 border-b border-white/5"><span class="text-zinc-400">Penanggung Jawab:</span><span class="font-bold text-white">Daniel Lukito</span></div>
+        <div class="flex justify-between py-1.5 border-b border-white/5"><span class="text-zinc-400">Sekretariat Resmi:</span><span class="font-semibold text-zinc-200">Koordinat 1012</span></div>
+        <div class="flex justify-between py-1.5"><span class="text-zinc-400">Status Legalitas:</span><span class="font-bold text-emerald-400">IZIN AKTIF &amp; SAH</span></div>
+      </div>
+
+      <div class="mt-6 flex items-center justify-between text-xs text-zinc-400">
+        <div>
+          <p>Ditetapkan di San Andreas, 2026</p>
+          <p class="text-white font-bold mt-1">Daniel Lukito — El Presidente RLS</p>
+        </div>
+        <button type="button" onclick="closeModal('modal-izin')" class="px-5 py-2.5 rounded-xl bg-amber-500 text-zinc-950 font-bold hover:brightness-110 transition">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LAYANAN WARGA (localStorage TICKETS) ==================== -->
+  <div id="modal-layanan" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="syndicate-card rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-amber-500/45 relative max-h-[90vh] overflow-y-auto">
+      <button type="button" onclick="closeModal('modal-layanan')" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 flex items-center justify-center text-zinc-400 hover:text-white">✕</button>
+
+      <div class="flex items-center gap-3.5 mb-5">
+        <img src="nya datany.gif" alt="Logo RLS" onerror="handleLogoFallback(this)" class="w-12 h-12 rounded-full object-cover border border-amber-400 living-crest-glow bg-void shrink-0" />
+        <div>
+          <span class="text-xs font-bold tracking-widest text-amber-400 uppercase">PORTAL LAYANAN WARGA</span>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Administrasi Roda Liar Syndicate</h3>
+        </div>
+      </div>
+
+      <!-- Service Sub-Tabs -->
+      <div class="flex flex-wrap gap-2 mb-6 border-b border-white/10 pb-4">
+        <button type="button" onclick="switchServiceTab('tab-daftar')" data-stab="tab-daftar" class="srv-tab px-3.5 py-2 rounded-xl bg-amber-500 text-zinc-950 font-extrabold text-xs uppercase">
+          1. Pendaftaran Anggota
+        </button>
+        <button type="button" onclick="switchServiceTab('tab-audiensi')" data-stab="tab-audiensi" class="srv-tab px-3.5 py-2 rounded-xl bg-surfaceElev text-zinc-300 font-bold text-xs uppercase">
+          2. Pengajuan Audiensi
+        </button>
+        <button type="button" onclick="switchServiceTab('tab-lacak')" data-stab="tab-lacak" class="srv-tab px-3.5 py-2 rounded-xl bg-surfaceElev text-zinc-300 font-bold text-xs uppercase">
+          3. Lacak Tiket
+        </button>
+      </div>
+
+      <!-- Tab 1: Pendaftaran Anggota -->
+      <div id="tab-daftar" class="srv-panel">
+        <form onsubmit="submitTicketForm(event, 'Pendaftaran Anggota Resmi')" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Nama Lengkap (In-Character)</label>
+            <input type="text" name="nama" required placeholder="Contoh: Raka Pratama" class="w-full px-4 py-2.5 rounded-xl bg-void border border-white/15 text-sm text-white focus:border-amber-500 focus:outline-none" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1">No. Telepon Kota</label>
+              <input type="text" name="kontak" required placeholder="555-1012" class="w-full px-4 py-2.5 rounded-xl bg-void border border-white/15 text-sm text-white focus:border-amber-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1">Divisi / Motor</label>
+              <input type="text" name="detail" required placeholder="Armada & Konvoi" class="w-full px-4 py-2.5 rounded-xl bg-void border border-white/15 text-sm text-white focus:border-amber-500 focus:outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Alasan Bergabung</label>
+            <textarea name="pesan" rows="3" required placeholder="Siap menjaga solidaritas dan kehormatan Roda Liar Syndicate..." class="w-full px-4 py-2.5 rounded-xl bg-void border border-white/15 text-sm text-white focus:border-amber-500 focus:outline-none"></textarea>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-zinc-950 font-extrabold text-xs sm:text-sm uppercase tracking-wider">
+            Kirim Pendaftaran &amp; Terbitkan Tiket
+          </button>
+        </form>
+      </div>
+
+      <!-- Tab 2: Pengajuan Audiensi -->
+      <div id="tab-audiensi" class="srv-panel hidden">
+        <form onsubmit="submitTicketForm(event, 'Pengajuan Audiensi & Aspirasi')" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Nama Pemohon / Perwakilan</label>
+            <input type="text" name="nama" required placeholder="Nama warga / komunitas" class="w-full px-4 py-2.5 rounded-xl bg-void border border-white/15 text-sm text-white focus:border-amber-500 focus:outline-none" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1">No. Telepon Kota</label>
+              <input type="text" name="kontak" required placeholder="555-xxxx" class="w-full px-4 py-2.5 rounded-xl bg-void border border-white/15 text-sm text-white focus:border-amber-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1">Topik Pertemuan</label>
+              <input type="text" name="detail" required placeholder="Diplomasi / Aspirasi Wilayah" class="w-full px-4 py-2.5 rounded-xl bg-void border border-white/15 text-sm text-white focus:border-amber-500 focus:outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Detail Pesan / Jadwal</label>
+            <textarea name="pesan" rows="3" required placeholder="Uraikan agenda audiensi di Koordinat 1012..." class="w-full px-4 py-2.5 rounded-xl bg-void border border-white/15 text-sm text-white focus:border-amber-500 focus:outline-none"></textarea>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-zinc-950 font-extrabold text-xs sm:text-sm uppercase tracking-wider">
+            Kirim Pengajuan Audiensi
+          </button>
+        </form>
+      </div>
+
+      <!-- Tab 3: Lacak Tiket -->
+      <div id="tab-lacak" class="srv-panel hidden">
+        <p class="text-xs text-zinc-400 mb-3">Masukkan kode tiket Anda (contoh: <span class="font-mono text-amber-400">RLS-2026-1012</span>):</p>
+        <div class="flex gap-2 mb-4">
+          <input type="text" id="ticket-search-input" placeholder="RLS-2026-XXXX" class="flex-1 px-4 py-2.5 rounded-xl bg-void border border-white/15 text-sm font-mono uppercase text-white focus:border-amber-500 focus:outline-none" />
+          <button type="button" onclick="renderTicketSearch()" class="px-5 py-2.5 rounded-xl bg-amber-500 text-zinc-950 font-extrabold text-xs uppercase">Lacak</button>
+        </div>
+        <div id="ticket-results-list" class="space-y-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm syndicate-card border border-amber-500/60 rounded-2xl p-4 shadow-2xl">
+    <div class="flex items-start gap-3">
+      <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 font-bold">✓</div>
+      <div>
+        <div id="toast-title" class="text-sm font-bold text-white">Berhasil</div>
+        <div id="toast-desc" class="text-xs text-zinc-300 mt-0.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // 1. Safe Image Fallbacks (Never show broken image icons)
+    function handleLogoFallback(img) {
+      if (!img.dataset.triedLogoJpg) {
+        img.dataset.triedLogoJpg = '1';
+        img.src = 'LOGO.jpg';
+      } else {
+        img.onerror = null;
+        img.src = 'https://placehold.co/240x240/09090b/f59e0b?text=RLS';
+      }
+    }
+
+    function handleBannerFallback(img) {
+      img.onerror = null;
+      img.src = 'https://placehold.co/1600x900/09090b/f59e0b?text=RODA+LIAR+SYNDICATE';
+    }
+
+    // 2. Page Switcher (Page 1, Page 2, Page 3)
+    function switchPage(pageId) {
+      document.querySelectorAll('.page-view').forEach(section => {
+        if (section.id === pageId) {
+          section.classList.remove('hidden');
+          section.classList.add('block');
+        } else {
+          section.classList.remove('block');
+          section.classList.add('hidden');
+        }
+      });
+
+      document.querySelectorAll('.page-tab').forEach(tab => {
+        if (tab.dataset.tab === pageId) {
+          tab.classList.add('page-tab-active');
+          tab.classList.remove('text-zinc-300');
+        } else {
+          tab.classList.remove('page-tab-active');
+          tab.classList.add('text-zinc-300');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-drawer').classList.toggle('hidden');
+    }
+
+    // 3. Structural Banner Auto-Check ('struktural.png' -> 'struktural.jpg' -> Blueprint) + File Upload Preview
+    function showStructuralImage() {
+      document.getElementById('structural-banner-img').classList.remove('hidden');
+      document.getElementById('structural-blueprint-placeholder').classList.add('hidden');
+    }
+
+    function tryNextStructuralExt(img) {
+      if (!img.dataset.triedJpg) {
+        img.dataset.triedJpg = '1';
+        img.src = 'struktural.jpg';
+      } else {
+        img.onerror = null;
+        img.classList.add('hidden');
+        document.getElementById('structural-blueprint-placeholder').classList.remove('hidden');
+      }
+    }
+
+    function handleStructuralUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById('structural-banner-img');
+        img.onerror = null;
+        img.src = e.target.result;
+        showStructuralImage();
+        document.getElementById('structural-reset-btn').classList.remove('hidden');
+        showToast('Banner Struktural Dipasang', 'Foto bagan struktural 16:9 berhasil ditampilkan.');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetStructuralFrame() {
+      const img = document.getElementById('structural-banner-img');
+      document.getElementById('structural-file-input').value = '';
+      img.src = '';
+      img.classList.add('hidden');
+      document.getElementById('structural-blueprint-placeholder').classList.remove('hidden');
+      document.getElementById('structural-reset-btn').classList.add('hidden');
+    }
+
+    // 4. Complete 13-Person Organizational Hierarchy Roster
+    const structuralRoster = [
+      { kode: 'RLS-01', jabatan: 'Ketua Umum / El Presidente', nama: 'Daniel Lukito', divisi: 'Pimpinan Tertinggi & Penanggung Jawab', badge: 'INTI', accent: 'border-t-amber-500' },
+      { kode: 'RLS-02', jabatan: 'Wakil Ketua / Vice Presidente', nama: 'Raka Pratama', divisi: 'Wakil Pimpinan & Pengawas Internal', badge: 'INTI', accent: 'border-t-orange-500' },
+      { kode: 'RLS-03', jabatan: 'Dewan Penasihat Senior', nama: 'Bagas Prakoso', divisi: 'Pertimbangan Strategis & Adat Jalanan', badge: 'DEWAN', accent: 'border-t-amber-500/60' },
+      { kode: 'RLS-04', jabatan: 'Sekretaris Jenderal', nama: 'Nadia Putri', divisi: 'Administrasi, Konstitusi & Direktori', badge: 'BPH', accent: 'border-t-amber-500/60' },
+      { kode: 'RLS-05', jabatan: 'Bendahara Umum', nama: 'Hendra Wijaya', divisi: 'Kas Sosial, Logistik & RLS Care', badge: 'BPH', accent: 'border-t-amber-500/60' },
+      { kode: 'RLS-06', jabatan: 'Panglima Lapangan / Sergeant at Arms', nama: 'Bima Sakti', divisi: 'Disiplin Komando & Pertahanan Markas', badge: 'KOMANDO', accent: 'border-t-orange-500/60' },
+      { kode: 'RLS-07', jabatan: 'Kepala Divisi Armada & Roda', nama: 'Reza Mahendra', divisi: 'Road Captain, Formasi Konvoi & Bengkel', badge: 'DIVISI', accent: 'border-t-zinc-600' },
+      { kode: 'RLS-08', jabatan: 'Kepala Divisi Humas & Diplomasi', nama: 'Fajar Nugroho', divisi: 'Hubungan Pemerintah 1ME & Lintas Komunitas', badge: 'DIVISI', accent: 'border-t-zinc-600' },
+      { kode: 'RLS-09', jabatan: 'Kepala Divisi Sosial & UMKM', nama: 'Sinta Maharani', divisi: 'Bansos Warga & Perlindungan Lapak Rakyat', badge: 'DIVISI', accent: 'border-t-zinc-600' },
+      { kode: 'RLS-10', jabatan: 'Koordinator Wilayah Utara', nama: 'Dimas Saputra', divisi: 'Pengawasan Jalur Blaine County & Paleto', badge: 'WILAYAH', accent: 'border-t-zinc-600' },
+      { kode: 'RLS-11', jabatan: 'Koordinator Wilayah Selatan', nama: 'Aldi Firmansyah', divisi: 'Pengawasan Jalur Kota & Pelabuhan', badge: 'WILAYAH', accent: 'border-t-zinc-600' },
+      { kode: 'RLS-12', jabatan: 'Koordinator Markas 1012', nama: 'Gilang Ramadhan', divisi: 'Keamanan Sekretariat & Tamu Kehormatan', badge: 'WILAYAH', accent: 'border-t-zinc-600' },
+      { kode: 'RLS-13', jabatan: 'Kepala Dokumentasi & Arsip', nama: 'Tari Kusuma', divisi: 'Media Visual, Warta Kegiatan & Galeri', badge: 'DIVISI', accent: 'border-t-zinc-600' }
+    ];
+
+    function renderStructuralRoster() {
+      const grid = document.getElementById('structural-roster-grid');
+      grid.innerHTML = structuralRoster.map(person => `
+        <article class="syndicate-card syndicate-card-hover rounded-2xl p-6 border-t-4 ${person.accent}">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-500/35 text-[11px] font-extrabold tracking-wider text-amber-400 uppercase">
+              ${person.kode} • ${person.badge}
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-400">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> AKTIF
+            </span>
+          </div>
+          <div class="flex items-center gap-3.5 mb-3">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500/25 to-orange-600/25 border border-amber-500/40 text-amber-300 font-display font-bold text-base flex items-center justify-center shrink-0">
+              ${person.nama.split(' ').map(w => w[0]).join('').slice(0, 2)}
+            </div>
+            <div class="min-w-0">
+              <h4 class="font-display text-lg font-bold text-white truncate">${person.nama}</h4>
+              <p class="text-xs font-bold text-amber-400 truncate">${person.jabatan}</p>
+            </div>
+          </div>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            ${person.divisi}
+          </p>
+        </article>
+      `).join('');
+    }
+
+    // 5. Gallery Data & Filterable Grid (Gracefully hides 'LOGO.jpg' card if missing)
+    const galleryItems = [
+      {
+        src: 'Roda_Liar_Syndicate_2MB.jpg',
+        title: 'Formasi Utama Roda Liar Syndicate',
+        category: 'Formasi & Aksi',
+        desc: 'Barisan penuh jajaran pimpinan dan anggota Roda Liar Syndicate di depan markas saat senja di bawah panji kebesaran.',
+        isEmblem: false,
+        hideCardOnError: false
+      },
+      {
+        src: 'image.png',
+        title: 'Upacara Sumpah Persaudaraan',
+        category: 'Upacara & Konvoi',
+        desc: 'Prosesi penghormatan pedang dan ikrar kesetiaan satu komando anggota Roda Liar Syndicate di San Andreas.',
+        isEmblem: false,
+        hideCardOnError: false
+      },
+      {
+        src: 'RLS.png',
+        title: 'Konvoi Malam Armada Motor',
+        category: 'Upacara & Konvoi',
+        desc: 'Patroli dan konvoi malam hari menjaga solidaritas serta ketertiban jalur komunitas di kota 1ME Roleplay.',
+        isEmblem: false,
+        hideCardOnError: false
+      },
+      {
+        src: 'nya datany.gif',
+        title: 'Animated Official Crest GIF',
+        category: 'Logo & Identitas',
+        desc: 'Lambang resmi beranimasi Roda Liar Syndicate dengan gerigi baja dan bara api perjuangan yang tak pernah padam.',
+        isEmblem: true,
+        hideCardOnError: false
+      },
+      {
+        src: 'LOGO.jpg',
+        title: 'Official Emblem Art',
+        category: 'Logo & Identitas',
+        desc: 'Karya visual lambang resmi Roda Liar Syndicate sebagai identitas kehormatan seluruh anggota.',
+        isEmblem: true,
+        hideCardOnError: true
+      }
+    ];
+
+    function handleGalleryCardError(img, hideCard) {
+      if (hideCard) {
+        const card = img.closest('article');
+        if (card) card.remove();
+      } else {
+        img.onerror = null;
+        img.src = 'https://placehold.co/800x450/09090b/f59e0b?text=RODA+LIAR+SYNDICATE';
+      }
+    }
+
+    function filterGallery(category) {
+      document.querySelectorAll('.gal-tab').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.className = 'gal-tab px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-zinc-950 font-extrabold text-xs uppercase tracking-wider transition';
+        } else {
+          btn.className = 'gal-tab px-3.5 py-2 rounded-xl bg-surfaceElev hover:bg-zinc-800 border border-white/10 text-zinc-300 font-bold text-xs uppercase tracking-wider transition';
+        }
+      });
+
+      const filtered = category === 'Semua'
+        ? galleryItems
+        : galleryItems.filter(item => item.category === category);
+
+      const grid = document.getElementById('gallery-grid');
+      grid.innerHTML = filtered.map(item => `
+        <article onclick="openLightboxBySrc('${item.src}')" class="syndicate-card syndicate-card-hover rounded-3xl overflow-hidden cursor-pointer group flex flex-col">
+          <div class="relative aspect-video w-full bg-void overflow-hidden border-b border-amber-500/20 flex items-center justify-center">
+            <img
+              src="${item.src}"
+              alt="${item.title}"
+              onerror="handleGalleryCardError(this, ${item.hideCardOnError})"
+              class="${item.isEmblem ? 'w-36 h-36 sm:w-44 sm:h-44 rounded-full object-cover border-2 border-amber-400 living-crest-glow' : 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500'}"
+            />
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#09090b]/85 backdrop-blur-md border border-amber-500/40 text-[11px] font-bold text-amber-400 uppercase tracking-wider">
+              ${item.category}
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-xl font-bold text-white group-hover:text-amber-400 transition">
+                ${item.title}
+              </h3>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">
+                ${item.desc}
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold text-amber-400">
+              <span>Perbesar Lightbox</span>
+              <span>↗</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openLightboxBySrc(src) {
+      const item = galleryItems.find(g => g.src === src) || galleryItems[0];
+      const lbImg = document.getElementById('lb-img');
+      lbImg.onerror = function() { handleBannerFallback(this); };
+      lbImg.src = item.src;
+      document.getElementById('lb-cat').textContent = item.category;
+      document.getElementById('lb-title').textContent = item.title;
+      document.getElementById('lb-desc').textContent = item.desc;
+      openModal('modal-lightbox');
+    }
+
+    // 6. Modals & localStorage Ticket System
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      if (id === 'modal-layanan') renderTicketSearch();
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function switchServiceTab(tabId) {
+      document.querySelectorAll('.srv-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.srv-tab').forEach(btn => {
+        if (btn.dataset.stab === tabId) {
+          btn.className = 'srv-tab px-3.5 py-2 rounded-xl bg-amber-500 text-zinc-950 font-extrabold text-xs uppercase';
+        } else {
+          btn.className = 'srv-tab px-3.5 py-2 rounded-xl bg-surfaceElev text-zinc-300 font-bold text-xs uppercase';
+        }
+      });
+
+      if (tabId === 'tab-lacak') renderTicketSearch();
+    }
+
+    function getTickets() {
+      const defaultData = [
+        {
+          kode: 'RLS-2026-1012',
+          jenis: 'Pendaftaran Anggota Resmi',
+          nama: 'Kevin Sanjaya',
+          detail: 'Armada & Konvoi',
+          status: 'TERVERIFIKASI',
+          waktu: 'Koordinat 1012 • 1ME Roleplay'
+        }
+      ];
+      const raw = localStorage.getItem('rls_portal_tickets');
+      if (!raw) {
+        localStorage.setItem('rls_portal_tickets', JSON.stringify(defaultData));
+        return defaultData;
+      }
+      return JSON.parse(raw);
+    }
+
+    function submitTicketForm(event, serviceType) {
+      event.preventDefault();
+      const fd = new FormData(event.target);
+      const code = `RLS-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+      const entry = {
+        kode: code,
+        jenis: serviceType,
+        nama: fd.get('nama'),
+        kontak: fd.get('kontak'),
+        detail: fd.get('detail'),
+        pesan: fd.get('pesan'),
+        status: 'MENUNGGU VERIFIKASI',
+        waktu: 'Baru saja • Koordinat 1012'
+      };
+      const list = getTickets();
+      list.unshift(entry);
+      localStorage.setItem('rls_portal_tickets', JSON.stringify(list));
+      event.target.reset();
+      switchServiceTab('tab-lacak');
+      document.getElementById('ticket-search-input').value = code;
+      renderTicketSearch();
+      showToast('Tiket Berhasil Diterbitkan', `Simpan kode tiket Anda: ${code}`);
+    }
+
+    function renderTicketSearch() {
+      const query = (document.getElementById('ticket-search-input')?.value || '').trim().toUpperCase();
+      const container = document.getElementById('ticket-results-list');
+      const all = getTickets();
+      const matches = query ? all.filter(t => t.kode === query) : all.slice(0, 3);
+
+      if (matches.length === 0) {
+        container.innerHTML = `<div class="p-4 rounded-xl bg-orange-500/15 border border-orange-500/40 text-xs text-orange-200">Kode tiket <strong class="font-mono">${query}</strong> tidak ditemukan.</div>`;
+        return;
+      }
+
+      container.innerHTML = matches.map(t => `
+        <div class="p-4 rounded-2xl bg-void border border-amber-500/35 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-sm font-bold text-amber-400">${t.kode}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[10px] font-bold">${t.status}</span>
+          </div>
+          <div class="text-xs text-zinc-300"><strong>Layanan:</strong> ${t.jenis}</div>
+          <div class="text-xs text-zinc-300"><strong>Pemohon:</strong> ${t.nama} (${t.detail})</div>
+          <div class="text-[11px] text-zinc-500">${t.waktu}</div>
+        </div>
+      `).join('');
+    }
+
+    function showToast(title, desc) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-desc').textContent = desc;
+      box.classList.remove('hidden');
+      setTimeout(() => box.classList.add('hidden'), 4500);
+    }
+
+    window.addEventListener('click', (e) => {
+      if (e.target.id && e.target.id.startsWith('modal-')) closeModal(e.target.id);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderStructuralRoster();
+      filterGallery('Semua');
+      const savedCount = localStorage.getItem('rls_visitor_counter');
+      const nextCount = savedCount ? parseInt(savedCount, 10) + 1 : 58;
+      localStorage.setItem('rls_visitor_counter', nextCount.toString());
+      document.getElementById('visitor-count').textContent = nextCount;
+    });
+  </script>
+</body>
+</html>
